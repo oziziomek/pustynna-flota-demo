@@ -4,38 +4,57 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pustynna Flota – grywalne demo</title>
-<meta name="description" content="Pustynna Flota: gra o lądowych pancernikach. Potyczka na fale i misja eskorty konwoju. Działa w przeglądarce, bez instalacji.">
+<meta name="description" content="Pustynna Flota: gra o lądowych okrętach na pustyni. Stocznia z podglądem 3D, rozwój dział i załogi, burze piaskowe, potyczka na fale i eskorta konwoju. Działa w przeglądarce, bez instalacji.">
 <meta property="og:title" content="Pustynna Flota – grywalne demo">
-<meta property="og:description" content="Gra o lądowych pancernikach: potyczka na fale i misja eskorty konwoju. Działa w przeglądarce, bez instalacji.">
-<meta property="og:image" content="https://oziziomek.github.io/pustynna-flota-demo/podglad.png">
+<meta property="og:description" content="Lądowe okręty na morzu piachu. Pociski lecą łukiem: celuj przed wroga i unikaj salw. Działa w przeglądarce, bez instalacji.">
+<meta property="og:image" content="https://oziziomek.github.io/pustynna-flota-demo/podglad.jpg">
 <meta property="og:url" content="https://oziziomek.github.io/pustynna-flota-demo/">
 <meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap">
 <style>
-  body{margin:0;background:#2b2010;color:#f0e6cd;font-family:Arial,Helvetica,sans-serif;line-height:1.55}
-  main{max-width:820px;margin:0 auto;padding:28px 20px 48px}
-  img{width:100%;height:auto;border-radius:10px;display:block}
-  h1{font-size:2rem;margin:26px 0 6px;color:#f5deaa}
-  p{margin:10px 0}
-  .btn{display:inline-block;margin:18px 0 8px;padding:16px 34px;background:#e8b854;color:#2b2010;font-weight:bold;font-size:1.25rem;text-decoration:none;border-radius:8px;letter-spacing:.04em}
-  .btn:hover,.btn:focus{background:#f5cf7a}
-  ul{padding-left:22px}
-  footer{margin-top:34px;font-size:.9rem;color:#cdbb92;border-top:1px solid #5b4725;padding-top:14px}
+  :root{--brass:#e7b65a;--ink:#f3ead8;--dim:#cbbd9f}
+  body{margin:0;background:radial-gradient(ellipse at top,#3a2a16,#140e07 70%);color:var(--ink);font-family:Barlow,Arial,sans-serif;line-height:1.55}
+  main{max-width:960px;margin:0 auto;padding:28px 20px 48px}
+  .hero{border-radius:12px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+  .hero img{width:100%;display:block}
+  h1{font-family:"Barlow Condensed",Arial,sans-serif;font-size:3rem;letter-spacing:.06em;margin:28px 0 4px;color:#f7e6bd}
+  .tag{font-family:"Barlow Condensed",Arial,sans-serif;letter-spacing:.3em;color:var(--brass);margin:0 0 12px}
+  .btn{display:inline-block;margin:18px 12px 8px 0;padding:16px 38px;background:linear-gradient(180deg,#f6d690,#e0a944 55%,#b9832a);color:#24190b;font-family:"Barlow Condensed",Arial,sans-serif;font-weight:700;font-size:1.5rem;letter-spacing:.1em;text-decoration:none;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+  .btn:hover,.btn:focus-visible{filter:brightness(1.08)}
+  .btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+  video{width:100%;border-radius:12px;display:block;margin:22px 0;box-shadow:0 20px 60px rgba(0,0,0,.6);background:#000}
+  h2{font-family:"Barlow Condensed",Arial,sans-serif;letter-spacing:.08em;color:var(--brass);margin:30px 0 8px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+  .grid div{padding:14px 16px;border-radius:8px;background:rgba(0,0,0,.3);border:1px solid rgba(231,182,90,.2)}
+  .grid b{display:block;font-family:"Barlow Condensed",Arial,sans-serif;font-size:1.2rem;color:#f7e6bd}
+  .dim{color:var(--dim)}
+  footer{margin-top:34px;font-size:.9rem;color:var(--dim);border-top:1px solid #5b4725;padding-top:14px}
 </style>
 </head>
 <body>
 <main>
-  <img src="podglad.png" alt="Pustynna Flota – Big Bad Tank, grywalne demo">
-  <h1>Pustynna Flota – grywalne demo</h1>
-  <p>Prowadzisz lądowy pancernik przez morze piachu. Działa strzelają po paraboli, więc celujesz tam, gdzie wróg będzie, a nie tam, gdzie jest.</p>
-  <a class="btn" href="gra.html">ZAGRAJ TERAZ</a>
-  <p>Gra działa w przeglądarce na komputerze (Chrome, Edge, Firefox), bez instalacji.</p>
-  <ul>
-    <li>Dwa tryby: potyczka na fale i misja eskorty konwoju.</li>
-    <li>Cztery nacje, cztery klasy okrętów i wybór kalibru dział.</li>
-    <li>Sterowanie: prawy przycisk myszy to jazda, lewy to salwa; pozostałe klawisze są opisane na ekranie gry.</li>
-  </ul>
+  <div class="hero"><img src="podglad.jpg" alt="Flota lądowych okrętów na pustyni o zachodzie słońca, napis Pustynna Flota"></div>
+  <h1>PUSTYNNA FLOTA</h1>
+  <p class="tag">LĄDOWE OKRĘTY · GRYWALNE DEMO</p>
+  <p>Prowadzisz lądowy okręt przez morze piachu. Pociski lecą wysokim łukiem, więc celujesz tam, gdzie wróg będzie, i zmieniasz kurs, gdy widzisz czerwone kręgi nadlatującej salwy.</p>
+  <a class="btn" href="pustynna-flota/pustynna-flota.html">ZAGRAJ TERAZ</a>
+  <p class="dim">Działa w przeglądarce na komputerze (Chrome, Edge, Firefox), bez instalacji. Najlepiej na słuchawkach.</p>
+
+  <h2>ZWIASTUN</h2>
+  <video src="zwiastun.mp4" poster="zwiastun_poster.jpg" controls preload="none" playsinline></video>
+
+  <h2>CO JEST W DEMIE</h2>
+  <div class="grid">
+    <div><b>Stocznia z podglądem 3D</b>Cztery nacje, cztery klasy: niszczyciel, krążownik, pancernik i miasto-maszyna. Zmiany widać od razu na obracającym się modelu.</div>
+    <div><b>Rozwój dział i wież</b>Trzy wersje każdego działa, od jednej do czterech luf w wieży i pięć kształtów wież, każda z innym pancerzem i obrotem.</div>
+    <div><b>Załoga z doświadczeniem</b>Dowódca, celowniczy, ładowniczy, kierowca i mechanik zbierają doświadczenie w każdej bitwie.</div>
+    <div><b>Balistyka i pancerz</b>Przebicie kontra pancerz trafionej płyty, rykoszety, trafienia krytyczne i pociski na wylot.</div>
+    <div><b>Burze piaskowe</b>Widoczność spada, radar się gubi, wszyscy strzelają gorzej.</div>
+    <div><b>Dwa tryby</b>Potyczka na kolejne fale wrogów i misja eskorty konwoju.</div>
+  </div>
   <footer>
-    Autor: ZielonyBob. Projekt i testy autora; prototyp powstał z pomocą narzędzi AI.<br>
+    Autor: ZielonyBob. Projekt i testy autora; grafika, dźwięki i zwiastun powstały z pomocą narzędzi AI. Część dźwięków pochodzi z nagrań w domenie publicznej (NPS, DVIDS).<br>
     Copyright © 2026 ZielonyBob (oziziomek). Wszelkie prawa zastrzeżone / All rights reserved.
   </footer>
 </main>
