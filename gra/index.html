@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Pustynna Flota — gra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap">
+<style>
+  html, body { margin: 0; height: 100%; background: #140e07; overflow: hidden; }
+  #gra { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; outline: none; }
+  #ladowanie { position: fixed; inset: 0; display: grid; place-items: center; background: #140e07 url("../podglad.jpg") center/cover; }
+  #ladowanie::before { content: ""; position: absolute; inset: 0; background: rgba(20, 14, 7, .72); }
+  .karta { position: relative; text-align: center; font-family: "Barlow Condensed", sans-serif; color: #fbe9c1; width: min(560px, 86vw); }
+  .karta h1 { margin: 0; font-size: clamp(44px, 8vw, 84px); letter-spacing: .02em; text-shadow: 0 4px 0 #6a4514; }
+  .karta p { margin: 6px 0 26px; color: #e7b65a; font-size: 20px; letter-spacing: .08em; }
+  .pasek { height: 14px; border: 1px solid rgba(231, 182, 90, .7); border-radius: 7px; overflow: hidden; background: rgba(255, 255, 255, .06); }
+  .pasek i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #b8862f, #e7b65a); transition: width .2s; }
+  .info { margin-top: 12px; color: #cbbd9f; font-size: 17px; }
+  .blad { color: #ff8f7a; }
+</style>
+</head>
+<body>
+<canvas id="gra" tabindex="-1"></canvas>
+<div id="ladowanie"><div class="karta">
+  <h1>PUSTYNNA FLOTA</h1>
+  <p>STOCZNIA LĄDOWYCH OKRĘTÓW</p>
+  <div class="pasek"><i id="postep"></i></div>
+  <div class="info" id="info">Ładowanie gry (około 56 MB, następnym razem szybciej)…</div>
+</div></div>
+<script src="Build/BuildWeb.loader.js"></script>
+<script>
+  const canvas = document.getElementById("gra");
+  const config = {
+    dataUrl: "Build/BuildWeb.data.unityweb",
+    frameworkUrl: "Build/BuildWeb.framework.js.unityweb",
+    codeUrl: "Build/BuildWeb.wasm.unityweb",
+    streamingAssetsUrl: "StreamingAssets",
+    companyName: "ZielonyBob", productName: "Pustynna Flota", productVersion: "0.2.0",
+    devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.5)
+  };
+  createUnityInstance(canvas, config, p => { document.getElementById("postep").style.width = Math.round(p * 100) + "%"; })
+    .then(() => { document.getElementById("ladowanie").remove(); canvas.focus(); })
+    .catch(e => { const i = document.getElementById("info"); i.className = "info blad"; i.textContent = "Nie udało się uruchomić gry: " + e + ". Potrzebna jest przeglądarka z WebGL 2 (Chrome, Edge, Firefox)."; });
+  canvas.addEventListener("contextmenu", e => e.preventDefault());   // right mouse button drives the ship
+</script>
+</body>
+</html>
